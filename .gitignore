@@ -453,3 +453,8 @@ pubspec.lock
 # with --dart-define-from-file. Never commit.
 
 dart_defines.json
+
+# 20261208 gjw The winget manifests written by make winget, copied into a
+# pull request to microsoft/winget-pkgs rather than kept here.
+
+installers/winget/
