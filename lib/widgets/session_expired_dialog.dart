@@ -8,8 +8,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:solidpod/solidpod.dart' show getWebId, isUserLoggedIn;
 
 /// Tell the user when a WebID is stored but its session is no longer valid.

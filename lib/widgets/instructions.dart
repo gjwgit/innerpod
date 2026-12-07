@@ -25,9 +25,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:innerpod/constants/colours.dart';
 import 'package:innerpod/widgets/app_markdown_body.dart';
@@ -105,8 +104,7 @@ class Instructions extends StatelessWidget {
                         '---\n'
                         '  \n'
                         '*John Main OSB*',
-                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                        .copyWith(
+                    styleSheet: MarkdownStyleSheet(
                       p: const TextStyle(fontSize: 18, height: 1.6),
                       h1: TextStyle(
                         fontSize: 28,
@@ -135,8 +133,7 @@ class Instructions extends StatelessWidget {
                         '---\n'
                         '  \n'
                         '*John Main OSB*',
-                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                        .copyWith(
+                    styleSheet: MarkdownStyleSheet(
                       p: const TextStyle(fontSize: 18, height: 1.6),
                       h1: TextStyle(
                         fontSize: 28,
@@ -185,8 +182,7 @@ class Instructions extends StatelessWidget {
                         '---\n'
                         '  \n'
                         '\n*Laurence Freeman OSB*',
-                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                        .copyWith(
+                    styleSheet: MarkdownStyleSheet(
                       p: const TextStyle(fontSize: 18, height: 1.6),
                       h1: TextStyle(
                         fontSize: 28,
@@ -240,8 +236,7 @@ class Instructions extends StatelessWidget {
 ---
 
 ''',
-                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                        .copyWith(
+                    styleSheet: MarkdownStyleSheet(
                       p: const TextStyle(fontSize: 18, height: 1.6),
                       blockquote: TextStyle(
                         fontSize: 20,

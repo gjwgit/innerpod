@@ -13,10 +13,9 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:intl/intl.dart';
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Number of sessions expected per day (morning + evening).
 const int kExpectedSessionsPerDay = 2;

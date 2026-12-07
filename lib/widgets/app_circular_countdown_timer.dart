@@ -23,9 +23,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:circular_countdown_timer/circular_countdown_timer.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:innerpod/constants/colours.dart';
 

@@ -25,11 +25,12 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'package:innerpod/widgets/legacy_material.dart';
 
 /// A reusable markdown body widget with selectable text and clickable links.
 class AppMarkdownBody extends StatelessWidget {
@@ -55,60 +56,62 @@ class AppMarkdownBody extends StatelessWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
 
-    return MarkdownBody(
-      data: data,
-      selectable: selectable,
-      softLineBreak: true,
-      styleSheet: styleSheet ??
-          MarkdownStyleSheet(
-            p: GoogleFonts.outfit(
-              fontSize: 16,
-              height: 1.6,
-              color: cs.onSurface,
+    return legacyMaterial(
+      MarkdownBody(
+        data: data,
+        selectable: selectable,
+        softLineBreak: true,
+        styleSheet: styleSheet ??
+            MarkdownStyleSheet(
+              p: GoogleFonts.outfit(
+                fontSize: 16,
+                height: 1.6,
+                color: cs.onSurface,
+              ),
+              h1: GoogleFonts.outfit(
+                fontSize: 28,
+                fontWeight: FontWeight.w700,
+                color: cs.onSurface,
+                letterSpacing: -0.5,
+              ),
+              h2: GoogleFonts.outfit(
+                fontSize: 22,
+                fontWeight: FontWeight.w600,
+                color: cs.onSurface,
+                letterSpacing: -0.3,
+              ),
+              a: GoogleFonts.outfit(
+                color: cs.primary,
+                fontWeight: FontWeight.w600,
+                decoration: TextDecoration.underline,
+              ),
+              listBullet: GoogleFonts.outfit(
+                color: cs.primary,
+              ),
+              blockquote: GoogleFonts.outfit(
+                color: cs.onSurfaceVariant,
+                fontStyle: FontStyle.italic,
+              ),
+              blockquoteDecoration: BoxDecoration(
+                color: cs.primary.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
-            h1: GoogleFonts.outfit(
-              fontSize: 28,
-              fontWeight: FontWeight.w700,
-              color: cs.onSurface,
-              letterSpacing: -0.5,
-            ),
-            h2: GoogleFonts.outfit(
-              fontSize: 22,
-              fontWeight: FontWeight.w600,
-              color: cs.onSurface,
-              letterSpacing: -0.3,
-            ),
-            a: GoogleFonts.outfit(
-              color: cs.primary,
-              fontWeight: FontWeight.w600,
-              decoration: TextDecoration.underline,
-            ),
-            listBullet: GoogleFonts.outfit(
-              color: cs.primary,
-            ),
-            blockquote: GoogleFonts.outfit(
-              color: cs.onSurfaceVariant,
-              fontStyle: FontStyle.italic,
-            ),
-            blockquoteDecoration: BoxDecoration(
-              color: cs.primary.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ),
-      onTapLink: (text, href, title) async {
-        if (href != null) {
-          final url = Uri.parse(href);
-          try {
-            if (await canLaunchUrl(url)) {
-              await launchUrl(url);
-            } else {
-              debugPrint('Could not launch $href');
+        onTapLink: (text, href, title) async {
+          if (href != null) {
+            final url = Uri.parse(href);
+            try {
+              if (await canLaunchUrl(url)) {
+                await launchUrl(url);
+              } else {
+                debugPrint('Could not launch $href');
+              }
+            } catch (e) {
+              debugPrint('Error launching $href: $e');
             }
-          } catch (e) {
-            debugPrint('Error launching $href: $e');
           }
-        }
-      },
+        },
+      ),
     );
   }
 }

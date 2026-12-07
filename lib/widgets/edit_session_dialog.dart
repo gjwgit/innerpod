@@ -27,9 +27,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The edited values returned by [showEditSessionDialog].
 typedef EditSessionResult = ({

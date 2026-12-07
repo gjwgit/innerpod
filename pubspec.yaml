@@ -1,7 +1,7 @@
 name: innerpod
 description: "A privacy-first meditation timer."
 publish_to: "none"
-version: 2.3.5+125
+version: 2.3.6+126
 
 environment:
   sdk: ">=3.2.5 <4.0.0"
@@ -26,12 +26,13 @@ dependencies:
   flutter_markdown_plus: ^1.0.7
   # 20261029 gjw Not 9: it moves to the material_ui package, whose TextTheme
   # is not the one Flutter 3.47's ThemeData takes.
-  google_fonts: ^8.2.1
+  google_fonts: ^9.0.0
   intl: ^0.20.2
-  markdown_tooltip: ^0.0.7
+  markdown_tooltip: ^1.0.0
+  material_ui: ^1.12.0
   shared_preferences: ^2.5.4
-  solidpod: ^1.1.2
-  solidui: ^1.5.15
+  solidpod: ^2.0.0
+  solidui: ^2.0.2
   window_manager: ^0.5.2
   url_launcher: ^6.3.0
   wakelock_plus: ^1.1.4

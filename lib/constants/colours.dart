@@ -25,7 +25,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const appBackgroundColor = Colors.white;
 const appButtonColor = Colors.transparent;

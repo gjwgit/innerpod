@@ -15,7 +15,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A styled text field used across the app for standardized inputs.
 
