@@ -1,4 +1,6 @@
-# InnerPod - Privacy-First Session Timer
+# InnerPod
+
+> Privacy-First Session Timer from Togaware
 
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
@@ -12,6 +14,8 @@
 
 [![Google Play Store](https://img.shields.io/badge/Google%20Play-Available-green?logo=google-play)](https://play.google.com/store/apps/details?id=com.togaware.innerpod)
 [![Snap Sore](https://img.shields.io/snapcraft/v/innerpod/latest/stable)](https://snapcraft.io/innerpod)
+
+Your data. Your privacy. Your choice to share.
 
 [InnerPod](https://gjwgit.github.io/innerpod/) provides a timer for
 contemplative and mindfulness meditation sessions, although any kind
@@ -156,7 +160,7 @@ Flutter.
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 
-Time-stamp: <Thursday 2026-10-29 08:32:42 +1100 Graham Williams>
+Time-stamp: <Thursday 2026-12-03 11:29:22 +1100 Graham Williams>
 
 <!-- markdownlint-disable MD053 -->
 [comment]: # (Local Variables:)
