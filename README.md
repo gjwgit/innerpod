@@ -120,9 +120,9 @@ session, and traditional **Wisdom** for reflection.
 
 ![Pod Login Screen](assets/screenshots/innerpod_login_screen.png)
 
-A login screen is displayed on tapping the Not Logged In text bottom
-left of the the top right navigation menu. This allows optional access
-for sharing your history securely andprivately through your Solid
+A login screen is displayed on choosing **Login** from the Profile
+menu, the person icon at the top right. This allows optional access
+for sharing your history securely and privately through your Solid
 Pod. You choose a Solid server of your choice, from free but as-is
 servers like [Solid Community AU](https://pods.solidcommunity.au) or
 any one of the supported servers. All data is encrypted on the Pod and
