@@ -54,10 +54,11 @@ class InnerPod extends StatelessWidget {
       skipLogin: true,
       image: const AssetImage('assets/images/app_image.jpg'),
       logo: const AssetImage('assets/images/app_icon.png'),
-      continueButtonStyle: const ContinueButtonStyle(
-        text: 'Session',
-        background: Colors.lightGreenAccent,
-      ),
+
+      // 20261223 gjw solidui 2.2.0 no longer draws CONTINUE, so its style
+      // is gone. The login page's close button goes into the app without a
+      // Pod instead, as podOptional defaults to true.
+
       infoButtonStyle: const InfoButtonStyle(
         tooltip: '''
 
@@ -68,7 +69,6 @@ Browse to the InnerPod home page for help and information about the app.
 ''',
       ),
       // loginButtonStyle: LoginButtonStyle(visible: true),
-      // continueButtonStyle: ContinueButtonStyle(visible: true),
       // registerButtonStyle: RegisterButtonStyle(visible: false),
       // infoButtonStyle: InfoButtonStyle(visible: true),
       link: 'https://github.com/gjwgit/innerpod/blob/dev/README.md',

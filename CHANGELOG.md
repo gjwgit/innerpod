@@ -23,6 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 2.3 Migrate to using Copier for Templates
 
++ Drop deprecated CONTINUE style for solidui 2.2.0 [2.3.9 20261223 gjw]
 + Android adaptive icon: flame on deep plum [2.3.8 20261223 gjw]
 + README: log in from the Profile menu at the top right [2.3.7 20261213 gjw]
 + Migrate to material_ui with solidui 2.0.2 [2.3.6 20261208 gjw]
