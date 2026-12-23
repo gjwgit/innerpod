@@ -348,9 +348,12 @@ claude:
 update:
 	copier update --defaults
 
+# 20261221 gjw `bump` no longer runs `make prep` itself. The usual
+# sequence is `make prep` then `make bump`, so the checks ran twice. Run
+# `make prep` first.
+
 .PHONY: bump
 bump:
-	@make prep
 	@MESSAGE=$$(grep '^+.*\[' CHANGELOG.md | head -n 1 | sed 's/^+ //; s/ \[.*//'); \
 	VERSION=$$(grep '^+.*\[' CHANGELOG.md | head -n 1 | sed 's/.*\[//; s/ .*//'); \
 	if [ -z "$$MESSAGE" ]; then \

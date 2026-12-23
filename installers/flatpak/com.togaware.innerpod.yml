@@ -30,8 +30,8 @@ finish-args:
 
   # solidpod keeps the security key through flutter_secure_storage, which
   # on GNU/Linux is libsecret talking to the keyring over this name. The
-  # snap needs password-manager-service connected by hand; here it is
-  # granted by the manifest.
+  # snap uses the secret portal instead (SECRET_BACKEND=file); here the
+  # name is granted by the manifest.
 
   - --talk-name=org.freedesktop.secrets
 
