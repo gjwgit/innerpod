@@ -32,6 +32,7 @@ import 'package:window_manager/window_manager.dart';
 
 import 'package:innerpod/constants/app.dart';
 import 'package:innerpod/home.dart';
+import 'package:innerpod/utils/pod_login_record.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,11 +48,20 @@ void main() async {
     await SolidWindowSize.show(const WindowOptions(title: appTitle));
   }
 
-  runApp(const InnerPodApp());
+  // 20261223 gjw Skip the login page only on a device that has never been
+  // logged in to a Pod from InnerPod. See PodLoginRecord.
+
+  final skipLogin = !await PodLoginRecord.seen();
+
+  runApp(InnerPodApp(skipLogin: skipLogin));
 }
 
 class InnerPodApp extends StatefulWidget {
-  const InnerPodApp({super.key});
+  const InnerPodApp({super.key, this.skipLogin = true});
+
+  /// Whether to go straight into the app at start-up. See [InnerPod].
+
+  final bool skipLogin;
   @override
   State<InnerPodApp> createState() => _InnerPodAppState();
 }
@@ -84,7 +94,7 @@ class _InnerPodAppState extends State<InnerPodApp> {
       darkTheme: _darkTheme(),
       themeMode: solidThemeNotifier.themeMode,
       debugShowCheckedModeBanner: false,
-      home: const InnerPod(),
+      home: InnerPod(skipLogin: widget.skipLogin),
     );
   }
 }

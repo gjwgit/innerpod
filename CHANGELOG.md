@@ -23,6 +23,7 @@ Williams](https://togaware.com/Graham.Williams.html).
 
 ## 2.3 Migrate to using Copier for Templates
 
++ Start into app if no Pod, else Login page if timed out [2.3.10 20261223 gjw]
 + Drop deprecated CONTINUE style for solidui 2.2.0 [2.3.9 20261223 gjw]
 + Android adaptive icon: flame on deep plum [2.3.8 20261223 gjw]
 + README: log in from the Profile menu at the top right [2.3.7 20261213 gjw]

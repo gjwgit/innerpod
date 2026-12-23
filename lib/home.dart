@@ -32,10 +32,11 @@ import 'package:solidpod/solidpod.dart' show getWebId;
 import 'package:solidui/solidui.dart';
 
 import 'package:innerpod/constants/app.dart';
+import 'package:innerpod/utils/pod_login_record.dart';
+import 'package:innerpod/utils/pod_session.dart';
 import 'package:innerpod/widgets/bell_dialog.dart';
 import 'package:innerpod/widgets/history.dart';
 import 'package:innerpod/widgets/instructions.dart';
-import 'package:innerpod/widgets/session_expired_dialog.dart';
 import 'package:innerpod/widgets/timer.dart';
 
 /// The primary widget for the app.
@@ -45,13 +46,24 @@ class InnerPod extends StatelessWidget {
 
   /// The primary app widget.
 
-  const InnerPod({super.key});
+  const InnerPod({super.key, this.skipLogin = true});
+
+  /// Whether to go straight into the app at start-up, rather than show the
+  /// login page. A saved session that can be restored goes straight in
+  /// either way.
+  ///
+  /// 20261223 gjw True only on a device that has never been logged in to a
+  /// Pod from InnerPod. Once one has, a session that cannot be restored
+  /// stops at the login page, whose close button goes on to the timer
+  /// without the Pod. See PodLoginRecord.
+
+  final bool skipLogin;
 
   @override
   Widget build(BuildContext context) {
     return SolidLogin(
       title: 'Silence and Stillness',
-      skipLogin: true,
+      skipLogin: skipLogin,
       image: const AssetImage('assets/images/app_image.jpg'),
       logo: const AssetImage('assets/images/app_icon.png'),
 
@@ -132,10 +144,11 @@ class HomeState extends State<Home> {
     final webId = await getWebId();
     if (mounted) setState(() => _webId = webId);
 
-    // 20261115 gjw As in RadioPod, note at start up when a previous login has
-    // since expired, rather than leave the user to discover it later.
+    // 20261223 gjw Home is built afresh after every login, so it is where a
+    // login is noticed and recorded. No dialog for an expired session any
+    // more: start-up stops at the login page instead.
 
-    if (mounted) await noteExpiredSession(context);
+    if (await hasPodSession()) await PodLoginRecord.note();
   }
 
   @override
