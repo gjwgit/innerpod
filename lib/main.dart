@@ -32,7 +32,6 @@ import 'package:window_manager/window_manager.dart';
 
 import 'package:innerpod/constants/app.dart';
 import 'package:innerpod/home.dart';
-import 'package:innerpod/utils/pod_login_record.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,20 +47,15 @@ void main() async {
     await SolidWindowSize.show(const WindowOptions(title: appTitle));
   }
 
-  // 20261223 gjw Skip the login page only on a device that has never been
-  // logged in to a Pod from InnerPod. See PodLoginRecord.
+  // 20261224 gjw solidui 2.3 now keeps the Pod login record and decides
+  // the startup, with skipLogin unset. See InnerPod.
 
-  final skipLogin = !await PodLoginRecord.seen();
-
-  runApp(InnerPodApp(skipLogin: skipLogin));
+  runApp(const InnerPodApp());
 }
 
 class InnerPodApp extends StatefulWidget {
-  const InnerPodApp({super.key, this.skipLogin = true});
+  const InnerPodApp({super.key});
 
-  /// Whether to go straight into the app at start-up. See [InnerPod].
-
-  final bool skipLogin;
   @override
   State<InnerPodApp> createState() => _InnerPodAppState();
 }
@@ -94,7 +88,7 @@ class _InnerPodAppState extends State<InnerPodApp> {
       darkTheme: _darkTheme(),
       themeMode: solidThemeNotifier.themeMode,
       debugShowCheckedModeBanner: false,
-      home: InnerPod(skipLogin: widget.skipLogin),
+      home: const InnerPod(),
     );
   }
 }

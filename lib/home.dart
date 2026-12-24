@@ -28,12 +28,9 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:solidpod/solidpod.dart' show getWebId;
 import 'package:solidui/solidui.dart';
 
 import 'package:innerpod/constants/app.dart';
-import 'package:innerpod/utils/pod_login_record.dart';
-import 'package:innerpod/utils/pod_session.dart';
 import 'package:innerpod/widgets/bell_dialog.dart';
 import 'package:innerpod/widgets/history.dart';
 import 'package:innerpod/widgets/instructions.dart';
@@ -46,24 +43,25 @@ class InnerPod extends StatelessWidget {
 
   /// The primary app widget.
 
-  const InnerPod({super.key, this.skipLogin = true});
-
-  /// Whether to go straight into the app at start-up, rather than show the
-  /// login page. A saved session that can be restored goes straight in
-  /// either way.
-  ///
-  /// 20261223 gjw True only on a device that has never been logged in to a
-  /// Pod from InnerPod. Once one has, a session that cannot be restored
-  /// stops at the login page, whose close button goes on to the timer
-  /// without the Pod. See PodLoginRecord.
-
-  final bool skipLogin;
+  const InnerPod({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // 20261224 gjw solidui 2.3 now keeps the Pod login record and decides
+    // the startup, with skipLogin unset. Straight in until InnerPod has been
+    // logged in to a Pod on this device, then the login page whenever a
+    // saved session cannot be restored, whose close button goes on to the
+    // timer without the Pod.
+
     return SolidLogin(
       title: 'Silence and Stillness',
-      skipLogin: skipLogin,
+
+      // 20261224 gjw Names the app's folder on the Pod and its Pod login
+      // record. The same name solidpod derived from the app name before, so
+      // the Pod folder is unchanged. A literal, so renaming the app does not
+      // move its data.
+
+      appDirectory: 'innerpod',
       image: const AssetImage('assets/images/app_image.jpg'),
       logo: const AssetImage('assets/images/app_icon.png'),
 
@@ -143,12 +141,6 @@ class HomeState extends State<Home> {
   Future<void> _loadAppInfo() async {
     final webId = await getWebId();
     if (mounted) setState(() => _webId = webId);
-
-    // 20261223 gjw Home is built afresh after every login, so it is where a
-    // login is noticed and recorded. No dialog for an expired session any
-    // more: start-up stops at the login page instead.
-
-    if (await hasPodSession()) await PodLoginRecord.note();
   }
 
   @override
